@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Magnetism - Interactive Study Guide | insights3D</title>
+  <style>
+    /* Base */
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,'Open Sans','Helvetica Neue',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#333;line-height:1.6}
+    .container{max-width:1200px;margin:0 auto;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+
+    /* Header */
+    .header{background:linear-gradient(135deg,#1e3c72 0%,#2a5298 100%);color:#fff;padding:60px 40px;text-align:center;position:relative;overflow:hidden}
+    .header::before{content:'';position:absolute;inset:0;background:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 320%22><path fill=%22%23ffffff%22 fill-opacity=%220.1%22 d=%22M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,133.3C960,128,1056,96,1152,90.7C1248,85,1344,107,1392,117.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z%22></path></svg>') no-repeat bottom;background-size:cover}
+    .brand-name{font-size:1.8em;font-weight:800;margin-top:20px;position:relative;z-index:2}
+    .brand-tagline{font-size:.95em;opacity:.9;margin-top:6px;position:relative;z-index:2}
+
+    /* Footer */
+    .footer{background:#1e3c72;color:#fff;padding:40px;text-align:center}
+    a.footer-link{color:#fff;text-decoration:underline}
+
+    /* Cube */
+    .logo-container{display:inline-block;margin-bottom:30px;perspective:1000px;position:relative;z-index:2}
+    .cube{--cube-size:80px;width:var(--cube-size);height:var(--cube-size);position:relative;transform-style:preserve-3d;animation:rotateCube 4s infinite linear}
+    @keyframes rotateCube{0%{transform:rotateX(0) rotateY(0)}100%{transform:rotateX(360deg) rotateY(360deg)}}
+    .cube-face{position:absolute;width:var(--cube-size);height:var(--cube-size);border:2px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:calc(var(--cube-size) * 0.3);font-weight:800;color:#fff}
+    .front{background:linear-gradient(135deg,rgba(102,126,234,.85),rgba(118,75,162,.85));transform:translateZ(calc(var(--cube-size)/2))}
+    .back{background:linear-gradient(135deg,rgba(0,221,136,.85),rgba(102,126,234,.85));transform:rotateY(180deg) translateZ(calc(var(--cube-size)/2))}
+    .left{background:linear-gradient(135deg,rgba(255,170,0,.85),rgba(255,68,68,.85));transform:rotateY(-90deg) translateZ(calc(var(--cube-size)/2))}
+    .right{background:linear-gradient(135deg,rgba(118,75,162,.85),rgba(255,170,0,.85));transform:rotateY(90deg) translateZ(calc(var(--cube-size)/2))}
+    .top{background:linear-gradient(135deg,rgba(0,221,136,.85),rgba(255,68,68,.85));transform:rotateX(90deg) translateZ(calc(var(--cube-size)/2))}
+    .bottom{background:linear-gradient(135deg,rgba(102,126,234,.85),rgba(0,221,136,.85));transform:rotateX(-90deg) translateZ(calc(var(--cube-size)/2))}
+
+    /* Content */
+    .content{padding:40px}
+    h1{color:#1e3c72;margin:30px 0 20px;font-size:2.2em;border-bottom:3px solid #667eea;padding-bottom:10px}
+    h2{color:#2a5298;margin:25px 0 15px;font-size:1.8em}
+    h3{color:#764ba2;margin:20px 0 10px;font-size:1.4em}
+    p{margin:15px 0;font-size:1.1em}
+    
+    /* Navigation */
+    .nav{background:#f8f9fa;padding:20px;margin:20px 0;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+    .nav-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+    .nav-btn{background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:15px;border:none;border-radius:8px;cursor:pointer;font-size:1em;font-weight:600;transition:transform 0.2s,box-shadow 0.2s}
+    .nav-btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(102,126,234,.4)}
+    
+    /* Sections */
+    .section{background:#f8f9fa;padding:30px;margin:30px 0;border-radius:15px;border-left:5px solid #667eea}
+    .section.hidden{display:none}
+    
+    /* Visual boxes */
+    .visual-box{background:white;padding:25px;margin:20px 0;border-radius:10px;box-shadow:0 3px 15px rgba(0,0,0,.1);text-align:center}
+    
+    /* Magnet visual */
+    .magnet{display:inline-block;width:200px;height:60px;position:relative;margin:20px}
+    .magnet-half{width:100px;height:60px;display:inline-block;font-weight:bold;font-size:1.5em;line-height:60px;color:white}
+    .north{background:linear-gradient(135deg,#dc3545,#c82333);border-radius:10px 0 0 10px}
+    .south{background:linear-gradient(135deg,#007bff,#0056b3);border-radius:0 10px 10px 0}
+    
+    /* Magnetic field lines */
+    .field-lines{width:300px;height:200px;position:relative;margin:20px auto;background:#f0f0f0;border-radius:10px}
+    
+    /* Fun fact box */
+    .fun-fact{background:linear-gradient(135deg,#ffd700,#ffed4e);padding:20px;margin:20px 0;border-radius:10px;border-left:5px solid #ff6b6b;box-shadow:0 3px 10px rgba(0,0,0,.1)}
+    .fun-fact h3{color:#c82333;margin-top:0}
+    
+    /* Flashcard */
+    .flashcard-container{perspective:1000px;margin:20px 0}
+    .flashcard{width:100%;min-height:200px;position:relative;transition:transform 0.6s;transform-style:preserve-3d;cursor:pointer}
+    .flashcard.flipped{transform:rotateY(180deg)}
+    .card-face{position:absolute;width:100%;min-height:200px;backface-visibility:hidden;border-radius:10px;padding:30px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.2em;box-shadow:0 5px 20px rgba(0,0,0,.2)}
+    .card-front{background:linear-gradient(135deg,#667eea,#764ba2);color:white}
+    .card-back{background:linear-gradient(135deg,#f093fb,#f5576c);color:white;transform:rotateY(180deg)}
+    
+    /* Quiz */
+    .quiz{background:white;padding:25px;margin:20px 0;border-radius:10px;box-shadow:0 3px 15px rgba(0,0,0,.1)}
+    .quiz-question{font-size:1.2em;font-weight:600;margin-bottom:15px;color:#1e3c72}
+    .quiz-options{margin:15px 0}
+    .quiz-option{display:block;padding:12px 20px;margin:8px 0;background:#f8f9fa;border:2px solid #dee2e6;border-radius:8px;cursor:pointer;transition:all 0.2s}
+    .quiz-option:hover{background:#e9ecef;border-color:#667eea}
+    .quiz-option.selected{background:#667eea;color:white;border-color:#667eea}
+    .quiz-option.correct{background:#28a745;color:white;border-color:#28a745}
+    .quiz-option.incorrect{background:#dc3545;color:white;border-color:#dc3545}
+    .quiz-btn{background:#667eea;color:white;padding:12px 30px;border:none;border-radius:8px;cursor:pointer;font-size:1em;margin:10px 5px;transition:background 0.2s}
+    .quiz-btn:hover{background:#764ba2}
+    .quiz-explanation{background:#e7f3ff;padding:15px;margin:15px 0;border-radius:8px;border-left:4px solid #007bff;display:none}
+    .quiz-explanation.show{display:block}
+    .score-display{font-size:1.3em;font-weight:bold;color:#28a745;margin:15px 0}
+    
+    /* Tables */
+    table{width:100%;border-collapse:collapse;margin:20px 0;background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 15px rgba(0,0,0,.1)}
+    th{background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:15px;text-align:left}
+    td{padding:12px 15px;border-bottom:1px solid #dee2e6}
+    tr:hover{background:#f8f9fa}
+    
+    /* Lists */
+    ul,ol{margin:15px 0 15px 30px;font-size:1.1em}
+    li{margin:8px 0}
+    
+    /* Key terms */
+    .key-term{background:#fff3cd;padding:3px 8px;border-radius:4px;font-weight:600;color:#856404}
+    
+    /* Highlight boxes */
+    .highlight{background:#d1ecf1;padding:15px;margin:15px 0;border-radius:8px;border-left:4px solid #17a2b8}
+    .warning{background:#fff3cd;padding:15px;margin:15px 0;border-radius:8px;border-left:4px solid #ffc107}
+    
+    /* Interactive diagram */
+    .diagram{background:white;padding:20px;margin:20px 0;border-radius:10px;text-align:center}
+    .diagram svg{max-width:100%;height:auto}
+    
+    /* Progress bar */
+    .progress-container{background:#e9ecef;height:30px;border-radius:15px;margin:20px 0;overflow:hidden}
+    .progress-bar{background:linear-gradient(90deg,#667eea,#764ba2);height:100%;width:0%;transition:width 0.5s;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo-container" id="header-cube"></div>
+      <div class="brand-name">insights3D</div>
+      <div class="brand-tagline">Data-Driven. Digital. Decoded by AI</div>
+      <h1 style="color:white;margin-top:20px;border:none">🧲 Magnetism: The Complete Interactive Study Guide</h1>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+      
+      <!-- Table of Contents / Navigation -->
+      <div class="nav">
+        <h2 style="margin-top:0;text-align:center">📚 What Will You Learn Today?</h2>
+        <div class="nav-grid">
+          <button class="nav-btn" onclick="showSection('intro')">🎯 What is Magnetism?</button>
+          <button class="nav-btn" onclick="showSection('history')">📜 Discovery Story</button>
+          <button class="nav-btn" onclick="showSection('shapes')">🔷 Shapes of Magnets</button>
+          <button class="nav-btn" onclick="showSection('materials')">⚡ Magnetic Materials</button>
+          <button class="nav-btn" onclick="showSection('properties')">✨ Magnet Properties</button>
+          <button class="nav-btn" onclick="showSection('field')">🌊 Magnetic Field</button>
+          <button class="nav-btn" onclick="showSection('earth')">🌍 Earth's Magnetism</button>
+          <button class="nav-btn" onclick="showSection('making')">🔨 Making Magnets</button>
+          <button class="nav-btn" onclick="showSection('types')">⏰ Permanent vs Temporary</button>
+          <button class="nav-btn" onclick="showSection('storage')">📦 Storage & Care</button>
+          <button class="nav-btn" onclick="showSection('uses')">🎮 Cool Uses</button>
+          <button class="nav-btn" onclick="showSection('flashcards')">🎴 Flashcards</button>
+          <button class="nav-btn" onclick="showSection('final-quiz')">🏆 Final Quiz</button>
+        </div>
+      </div>
+
+      <!-- Introduction Section -->
+      <div id="intro" class="section">
+        <h1>🎯 What is Magnetism?</h1>
+        
+        <p>Have you ever played with fridge magnets or used a compass? That invisible force you feel is called <span class="key-term">magnetism</span>! It's like magic, but it's actually science!</p>
+        
+        <div class="visual-box">
+          <h3>🧲 Meet a Magnet!</h3>
+          <div class="magnet">
+            <span class="magnet-half north">N</span><span class="magnet-half south">S</span>
+          </div>
+          <p>This is a bar magnet with a North (N) pole and South (S) pole</p>
+        </div>
+
+        <div class="highlight">
+          <h3>Think of it Like This:</h3>
+          <p><strong>Magnetism is like an invisible superhero power</strong> that some objects have! Just like how some superheroes can fly or become invisible, magnets have the special power to attract (pull) certain things toward them <strong>without even touching them</strong>!</p>
+        </div>
+
+        <h3>The Magic Word: Magnetic Force</h3>
+        <p>The invisible force that attracts objects made of iron, nickel, or cobalt to a magnet is called <span class="key-term">magnetic force</span>. It's a <strong>non-contact force</strong>, which means it works even through air, paper, or even thin walls!</p>
+
+        <div class="visual-box">
+          <h3>🎪 Real-Life Example</h3>
+          <p><strong>Refrigerator Door:</strong> When you stick a magnet on your fridge, the magnet isn't glued—it's being held by magnetic force! The fridge door has iron in it, so the magnet pulls itself toward it.</p>
+        </div>
+
+        <div class="fun-fact">
+          <h3>🤯 Fun Fact #1</h3>
+          <p>Magnets have been found in nature for thousands of years! Ancient people found special rocks that could attract iron. They had no idea what was happening—it must have seemed like actual magic!</p>
+        </div>
+
+        <!-- Quick Quiz -->
+        <div class="quiz">
+          <div class="quiz-question">Quick Check: What makes magnetism special?</div>
+          <div class="quiz-options">
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="a"> It only works when objects touch
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="b"> It works without touching (non-contact force)
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="c"> It only works in space
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="d"> It makes things fly
+            </label>
+          </div>
+          <button class="quiz-btn" onclick="checkAnswer('q1', 'b', 'quiz1')">Check Answer</button>
+          <div id="quiz1" class="quiz-explanation">
+            <strong>✅ Correct!</strong> Magnetism is a non-contact force. This means magnets can pull or push on things without touching them. The force can work through air, paper, and even thin materials!
+          </div>
+        </div>
+      </div>
+
+      <!-- History Section -->
+      <div id="history" class="section hidden">
+        <h1>📜 The Amazing Discovery of Magnets</h1>
+        
+        <h3>🏛️ Ancient Greece: The Shepherd's Story</h3>
+        <p>About <strong>2,600 years ago</strong> (around 600 BCE), there was a shepherd named Magnes in ancient Greece. According to legend, he was walking his sheep in a place called Magnesia when something strange happened...</p>
+
+        <div class="highlight">
+          <p>The iron nails in his boots and the iron tip of his walking stick got stuck to some rocks! He couldn't pull them away easily. These special rocks were later called <span class="key-term">magnes lithos</span> (which means "stone from Magnesia") or <span class="key-term">lodestone</span>.</p>
+        </div>
+
+        <div class="visual-box">
+          <h3>🪨 What is Lodestone?</h3>
+          <p>Lodestone is a naturally occurring rock that contains a substance called <span class="key-term">magnetite</span>. It's Earth's natural magnet! People later discovered that magnetite is what gives lodestone its magnetic powers.</p>
+          <svg width="200" height="200" viewBox="0 0 200 200">
+            <ellipse cx="100" cy="100" rx="80" ry="70" fill="#4a4a4a" stroke="#333" stroke-width="3"/>
+            <ellipse cx="90" cy="85" rx="30" ry="25" fill="#666" opacity="0.7"/>
+            <ellipse cx="120" cy="110" rx="35" ry="30" fill="#555" opacity="0.6"/>
+            <text x="100" y="180" text-anchor="middle" font-size="16" fill="#333">Lodestone</text>
+          </svg>
+        </div>
+
+        <h3>🧭 The Chinese Compass (1100 Years Ago!)</h3>
+        <p>About 1,100 years after the discovery of magnets, the Chinese discovered something incredible:</p>
+        
+        <div class="highlight">
+          <p><strong>When you hang a piece of magnetite freely (so it can spin), it always points to the same direction!</strong> This helped them create the first <span class="key-term">compass</span>—a navigation tool that helped sailors find their way while sailing.</p>
+        </div>
+
+        <div class="visual-box">
+          <h3>🧭 Ancient Chinese Compass</h3>
+          <svg width="250" height="200" viewBox="0 0 250 200">
+            <!-- Base -->
+            <rect x="25" y="140" width="200" height="40" fill="#8b4513" stroke="#654321" stroke-width="2" rx="5"/>
+            <!-- Bowl -->
+            <ellipse cx="125" cy="100" rx="90" ry="30" fill="#d4a574" stroke="#8b4513" stroke-width="2"/>
+            <!-- Water -->
+            <ellipse cx="125" cy="100" rx="85" ry="25" fill="#4a90e2" opacity="0.5"/>
+            <!-- Needle -->
+            <line x1="60" y1="100" x2="190" y2="100" stroke="#333" stroke-width="4"/>
+            <text x="50" y="95" font-size="16" fill="#dc3545" font-weight="bold">S</text>
+            <text x="190" y="95" font-size="16" fill="#007bff" font-weight="bold">N</text>
+            <!-- Directions -->
+            <text x="125" y="70" text-anchor="middle" font-size="14" fill="#333">NORTH</text>
+          </svg>
+          <p style="margin-top:10px"><strong>Fun Connection:</strong> This is why we call them "magnets" - from Magnesia, where they were first discovered!</p>
+        </div>
+
+        <div class="fun-fact">
+          <h3>🤯 Fun Fact #2</h3>
+          <p><strong>India's Ancient Magnetic Wisdom:</strong> Around 500 BCE, an Indian surgeon named Sushruta wrote about using magnets for medical purposes in his ancient medical text called the "Sushruta Samhita". He mentioned using magnetite for its healing properties—that's over 2,500 years ago!</p>
+        </div>
+
+        <!-- History Quiz -->
+        <div class="quiz">
+          <div class="quiz-question">📚 Quick History Check!</div>
+          <p><strong>1. What were the first natural magnets called?</strong></p>
+          <div class="quiz-options">
+            <label class="quiz-option">
+              <input type="radio" name="q2" value="a"> Rocks
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q2" value="b"> Lodestones
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q2" value="c"> Iron stones
+            </label>
+          </div>
+          <button class="quiz-btn" onclick="checkAnswer('q2', 'b', 'quiz2')">Check Answer</button>
+          <div id="quiz2" class="quiz-explanation">
+            <strong>✅ Perfect!</strong> Lodestones (or magnes lithos) were the first natural magnets discovered. They contain magnetite, which is naturally magnetic. The word "lodestone" means "leading stone" because sailors used them to lead their way!
+          </div>
+        </div>
+      </div>
+
+      <!-- Shapes Section -->
+      <div id="shapes" class="section hidden">
+        <h1>🔷 Different Shapes of Magnets</h1>
+        
+        <p>Just like cookies come in different shapes (round, square, star-shaped), magnets also come in different shapes! Scientists and engineers make magnets in different shapes because each shape is better for different jobs.</p>
+
+        <div class="visual-box">
+          <h3>🎨 Meet the Magnet Family!</h3>
+          <svg width="700" height="300" viewBox="0 0 700 300">
+            <!-- Horseshoe Magnet -->
+            <g transform="translate(80, 80)">
+              <path d="M 30 0 Q 0 0 0 50 L 0 100 L 20 100 L 20 50 Q 20 20 30 20 L 70 20 Q 80 20 80 50 L 80 100 L 100 100 L 100 50 Q 100 0 70 0 Z" fill="#dc3545"/>
+              <path d="M 30 20 L 30 0 L 70 0 L 70 20 Q 60 20 50 25 Q 40 20 30 20 Z" fill="#007bff"/>
+              <text x="10" y="90" font-size="16" fill="white" font-weight="bold">S</text>
+              <text x="75" y="90" font-size="16" fill="white" font-weight="bold">N</text>
+              <text x="20" y="130" font-size="14" fill="#333">Horseshoe</text>
+            </g>
+
+            <!-- Ring Magnet -->
+            <g transform="translate(250, 80)">
+              <circle cx="50" cy="50" r="45" fill="#007bff"/>
+              <circle cx="50" cy="50" r="25" fill="white"/>
+              <path d="M 50 5 A 45 45 0 0 1 50 95 Z" fill="#dc3545"/>
+              <text x="30" y="135" font-size="14" fill="#333">Ring</text>
+            </g>
+
+            <!-- Cylindrical Magnet -->
+            <g transform="translate(380, 80)">
+              <ellipse cx="40" cy="25" rx="35" ry="12" fill="#dc3545"/>
+              <rect x="5" y="25" width="70" height="60" fill="#dc3545"/>
+              <rect x="5" y="25" width="70" height="30" fill="#007bff"/>
+              <ellipse cx="40" cy="85" rx="35" ry="12" fill="#dc3545"/>
+              <text x="28" y="45" font-size="14" fill="white" font-weight="bold">N</text>
+              <text x="28" y="75" font-size="14" fill="white" font-weight="bold">S</text>
+              <text x="10" y="115" font-size="14" fill="#333">Cylindrical</text>
+            </g>
+
+            <!-- Bar Magnet -->
+            <g transform="translate(530, 80)">
+              <rect x="10" y="35" width="80" height="40" rx="5" fill="#dc3545"/>
+              <rect x="10" y="35" width="40" height="40" rx="5" fill="#007bff"/>
+              <text x="20" y="62" font-size="16" fill="white" font-weight="bold">N</text>
+              <text x="65" y="62" font-size="16" fill="white" font-weight="bold">S</text>
+              <text x="35" y="95" font-size="14" fill="#333">Bar</text>
+            </g>
+          </svg>
+        </div>
+
+        <h3>🔍 Why Different Shapes?</h3>
+        <table>
+          <tr>
+            <th>Shape</th>
+            <th>Real-Life Use</th>
+            <th>Why This Shape?</th>
+          </tr>
+          <tr>
+            <td><strong>Bar Magnet</strong></td>
+            <td>Science experiments, compass needles</td>
+            <td>Easy to see where North and South poles are</td>
+          </tr>
+          <tr>
+            <td><strong>Horseshoe Magnet</strong></td>
+            <td>Picking up heavy metal objects</td>
+            <td>Both poles are close together, making it extra strong!</td>
+          </tr>
+          <tr>
+            <td><strong>Ring Magnet</strong></td>
+            <td>Speakers, motors</td>
+            <td>The hole in the middle lets other parts fit through</td>
+          </tr>
+          <tr>
+            <td><strong>Cylindrical Magnet</strong></td>
+            <td>Magnetic toys, science experiments</td>
+            <td>Can roll and stack easily</td>
+          </tr>
+        </table>
+
+        <div class="highlight">
+          <h3>🆚 Natural vs. Artificial Magnets</h3>
+          <p><strong>Natural Magnets (Lodestones):</strong> Found in nature, usually weak and not in useful shapes.</p>
+          <p><strong>Artificial Magnets:</strong> Made by humans! They're much stronger and can be shaped however we need them. They're made from mixtures of metals like iron, nickel, cobalt, and aluminum.</p>
+        </div>
+
+        <div class="fun-fact">
+          <h3>🤯 Fun Fact #3</h3>
+          <p><strong>Super Strong Magnets:</strong> The strongest artificial magnets are called "neodymium magnets." They're so powerful that two small ones can pinch your finger badly if they snap together! That's why they come with safety warnings.</p>
+        </div>
+
+        <!-- Visual Quiz -->
+        <div class="quiz">
+          <div class="quiz-question">👀 Visual Challenge!</div>
+          <p><strong>Look at this magnet. Which shape is it?</strong></p>
+          <div style="text-align:center;margin:20px 0">
+            <svg width="150" height="120" viewBox="0 0 150 120">
+              <path d="M 40 20 Q 20 20 20 50 L 20 90 L 35 90 L 35 50 Q 35 35 40 35 L 80 35 Q 85 35 85 50 L 85 90 L 100 90 L 100 50 Q 100 20 80 20 Z" fill="#dc3545"/>
+              <path d="M 40 35 L 40 20 L 80 20 L 80 35 Z" fill="#007bff"/>
+              <text x="25" y="75" font-size="14" fill="white" font-weight="bold">S</text>
+              <text x="82" y="75" font-size="14" fill="white" font-weight="bold">N</text>
+            </svg>
+          </div>
+          <div class="quiz-options">
+            <label class="quiz-option">
+              <input type="radio" name="q3" value="a"> Bar magnet
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q3" value="b"> Horseshoe magnet
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q3" value="c"> Ring magnet
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q3" value="d"> Cylindrical magnet
+            </label>
+          </div>
+          <button class="quiz-btn" onclick="checkAnswer('q3', 'b', 'quiz3')">Check Answer</button>
+          <div id="quiz3" class="quiz-explanation">
+            <strong>✅ Excellent observation!</strong> This is a horseshoe magnet. Notice the U-shape? It's called "horseshoe" because it looks like the metal shoe that goes on a horse's hoof. The two poles (N and S) are close together, which makes this type of magnet particularly strong for picking things up!
+          </div>
+        </div>
+      </div>
+
+      <!-- Materials Section -->
+      <div id="materials" class="section hidden">
+        <h1>⚡ Magnetic vs. Non-Magnetic Materials</h1>
+        
+        <p>Here's a fun challenge: Can a magnet attract <em>everything</em>? Let's find out!</p>
+
+        <div class="visual-box">
+          <h3>🔬 The Sorting Game</h3>
+          <p>Imagine you have a magnet and a box full of different things. Let's sort them!</p>
+          <table>
+            <tr>
+              <th style="background:linear-gradient(135deg,#28a745,#20c997)">✅ Will Stick to Magnet<br>(Magnetic Materials)</th>
+              <th style="background:linear-gradient(135deg,#dc3545,#c82333)">❌ Won't Stick to Magnet<br>(Non-Magnetic Materials)</th>
+            </tr>
+            <tr>
+              <td>
+                <ul>
+                  <li>Iron nails 🔩</li>
+                  <li>Steel pins 📌</li>
+                  <li>Iron screws 🔧</li>
+                  <li>Nickel coins 🪙</li>
+                  <li>Cobalt</li>
+                  <li>Steel cans</li>
+                </ul>
+              </td>
+              <td>
+                <ul>
+                  <li>Wooden ruler 📏</li>
+                  <li>Plastic spoon 🥄</li>
+                  <li>Copper wire</li>
+                  <li>Gold ring 💍</li>
+                  <li>Silver cup</li>
+                  <li>Aluminum foil 📋</li>
+                  <li>Paper 📄</li>
+                  <li>Rubber eraser</li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="highlight">
+          <h3>🧠 The Big Idea</h3>
+          <p>Materials that are attracted by magnets are called <span class="key-term">magnetic materials</span> or <span class="key-term">ferromagnetic materials</span>.</p>
+          <p>Materials that are NOT attracted by magnets are called <span class="key-term">non-magnetic materials</span>.</p>
+        </div>
+
+        <h3>⚠️ Important! Not All Metals Are Magnetic</h3>
+        <p>This surprises many people! Just because something is metal doesn't mean it's magnetic. Here's the trick:</p>
+
+        <div class="visual-box">
+          <h3>🎯 The "FANCy" Rule</h3>
+          <p style="font-size:1.3em;color:#667eea;font-weight:bold">Only these metals are magnetic:</p>
+          <ul style="text-align:left;display:inline-block;font-size:1.2em">
+            <li><strong>F</strong>e (Iron) - The most common magnetic metal</li>
+            <li><strong>A</strong>lloys of iron (like steel)</li>
+            <li><strong>N</strong>ickel</li>
+            <li><strong>C</strong>obalt</li>
+          </ul>
+          <p style="margin-top:15px;font-size:1.1em">Remember: <strong>FANCy</strong> metals are magnetic! 💫</p>
+        </div>
+
+        <div class="warning">
+          <h3>🤔 Common Mistake Alert!</h3>
+          <p><strong>Stainless steel</strong> is tricky! Some types are magnetic (those with iron), but others are NOT magnetic (those made with chromium, nickel, and other elements instead). So don't be confused if some stainless steel objects don't stick to magnets!</p>
+        </div>
+
+        <h3>🧪 What About Alloys?</h3>
+        <p>An <span class="key-term">alloy</span> is a mixture of two or more metals. Here's the rule:</p>
+        <ul>
+          <li><strong>Steel</strong> (iron + carbon) = MAGNETIC ✅ (because it contains iron)</li>
+          <li><strong>Bronze</strong> (copper + tin) = NOT magnetic ❌ (no iron, nickel, or cobalt)</li>
+          <li><strong>Brass</strong> (copper + zinc) = NOT magnetic ❌</li>
+        </ul>
+
+        <div class="fun-fact">
+          <h3>🤯 Fun Fact #4</h3>
+          <p><strong>Magnetic Money?</strong> Some coins in different countries contain nickel or steel, making them slightly magnetic! You can test coins with a magnet. In India, some old rupee coins contain nickel and will be attracted to strong magnets, while newer ones might not be!</p>
+        </div>
+
+        <!-- Interactive sorting quiz -->
+        <div class="quiz">
+          <div class="quiz-question">🎮 Sorting Challenge!</div>
+          <p><strong>In a factory, metal scraps need to be separated. Which materials can be separated using magnets?</strong></p>
+          <div class="quiz-options">
+            <label class="quiz-option">
+              <input type="radio" name="q4" value="a"> Copper, cobalt, aluminum, zinc, and iron
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q4" value="b"> Cobalt, nickel, and iron
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q4" value="c"> Aluminum, zinc, and iron
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q4" value="d"> All metals can be removed
+            </label>
+          </div>
+          <button class="quiz-btn" onclick="checkAnswer('q4', 'b', 'quiz4')">Check Answer</button>
+          <div id="quiz4" class="quiz-explanation">
+            <strong>✅ Perfect thinking!</strong> Only cobalt, nickel, and iron (and their alloys) are magnetic. Remember the FANCy rule! Copper, aluminum, and zinc are metals but they're NOT magnetic, so magnets won't pick them up. This is actually how recycling centers separate different types of metal!
+          </div>
+        </div>
+
+        <div class="quiz">
+          <div class="quiz-question">🏠 Real-Life Scenario</div>
+          <p><strong>Rohan dropped a box of items. Which items can he pick up using a magnet?</strong></p>
+          <p style="font-style:italic">Items: Plastic spoon, silver cup, iron screw, wooden ruler, nickel coin, rubber eraser, steel pin, gold ring, aluminum can</p>
+          <div class="quiz-options">
+            <label class="quiz-option">
+              <input type="radio" name="q5" value="a"> Plastic spoon, iron screw, nickel coin, steel pin
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q5" value="b"> Iron screw, nickel coin, steel pin
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q5" value="c"> All metal items
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q5" value="d"> Silver cup, gold ring, aluminum can
+            </label>
+          </div>
+          <button class="quiz-btn" onclick="checkAnswer('q5', 'b', 'quiz5')">Check Answer</button>
+          <div id="quiz5" class="quiz-explanation">
+            <strong>✅ Great job!</strong> Only iron screw, nickel coin, and steel pin are magnetic materials. Plastic, wood, and rubber are non-metals so they're not magnetic. Silver, gold, and aluminum are metals BUT they're not magnetic! Only iron, nickel, cobalt, and their alloys are magnetic.
+          </div>
+        </div>
+      </div>
+
+      <!-- Properties Section -->
+      <div id="properties" class="section hidden">
+        <h1>✨ Amazing Properties of Magnets</h1>
+        
+        <p>Magnets have some really cool superpowers! Let's explore each one:</p>
+
+        <h3>🎯 Property #1: Magnets Attract Magnetic Materials</h3>
+        <div class="highlight">
+          <p>This is the most obvious property—magnets pull iron, nickel, cobalt, and their alloys toward them!</p>
+          <p><strong>Example:</strong> When you bring a magnet near iron nails, they jump toward the magnet like they're saying "Pick me!"</p>
+        </div>
+
+        <h3>🎯 Property #2: Every Magnet Has Two Poles</h3>
+        <p>Just like every coin has two sides (heads and tails), every magnet has two poles:</p>
+        <ul>
+          <li><strong>North Pole (N)</strong> - Usually colored RED</li>
+          <li><strong>South Pole (S)</strong> - Usually colored BLUE</li>
+        </ul>
+
+        <div class="visual-box">
+          <h3>📍 Where Are the Poles?</h3>
+          <p>The magnetic force is strongest at the two ends of a magnet. These ends are called <span class="key-term">poles</span>.</p>
+          <div class="magnet">
+            <span class="magnet-half south">S</span><span class="magnet-half north">N</span>
+          </div>
+          <p style="margin-top:10px">⚡ The power is concentrated here! ⚡</p>
+        </div>
+
+        <div class="warning">
+          <h3>🔬 Try This at Home!</h3>
+          <p>If you break a bar magnet into two pieces, does one piece become ONLY North and the other ONLY South? <strong>NO!</strong> Each piece will have BOTH poles. You can't separate the North and South poles—they always come in pairs!</p>
+          <svg width="600" height="200" viewBox="0 0 600 200">
+            <!-- Original magnet -->
+            <rect x="50" y="70" width="120" height="60" rx="5" fill="#007bff"/>
+            <rect x="170" y="70" width="120" height="60" rx="5" fill="#dc3545"/>
+            <text x="95" y="108" font-size="20" fill="white" font-weight="bold">S</text>
+            <text x="215" y="108" font-size="20" fill="white" font-weight="bold">N</text>
+            
+            <!-- Arrow -->
+            <text x="310" y="105" font-size="30">✂️➡️</text>
+            
+            <!-- Two new magnets -->
+            <rect x="380" y="40" width="60" height="40" rx="3" fill="#007bff"/>
+            <rect x="440" y="40" width="60" height="40" rx="3" fill="#dc3545"/>
+            <text x="400" y="66" font-size="14" fill="white" font-weight="bold">S</text>
+            <text x="460" y="66" font-size="14" fill="white" font-weight="bold">N</text>
+            
+            <rect x="380" y="120" width="60" height="40" rx="3" fill="#007bff"/>
+            <rect x="440" y="120" width="60" height="40" rx="3" fill="#dc3545"/>
+            <text x="400" y="146" font-size="14" fill="white" font-weight="bold">S</text>
+            <text x="460" y="146" font-size="14" fill="white" font-weight="bold">N</text>
+          </svg>
+          <p style="text-align:center;margin-top:10px"><strong>Magnetic poles always exist in pairs!</strong></p>
+        </div>
+
+        <h3>🎯 Property #3: Like Poles Repel, Unlike Poles Attract</h3>
+        <p>This is one of the most important rules of magnetism!</p>
+
+        <div class="visual-box">
+          <h3>The Attraction & Repulsion Rule</h3>
+          <svg width="600" height="350" viewBox="0 0 600 350">
+            <!-- Attraction -->
+            <text x="150" y="30" text-anchor="middle" font-size="18" fill="#28a745" font-weight="bold">✅ ATTRACT</text>
+            <rect x="50" y="50" width="80" height="50" rx="5" fill="#007bff"/>
+            <rect x="130" y="50" width="40" height="50" rx="5" fill="#dc3545"/>
+            <text x="80" y="82" font-size="16" fill="white" font-weight="bold">S</text>
+            <text x="143" y="82" font-size="16" fill="white" font-weight="bold">N</text>
+            
+            <text x="200" y="82" font-size="30">💘</text>
+            
+            <rect x="240" y="50" width="40" height="50" rx="5" fill="#dc3545"/>
+            <rect x="280" y="50" width="80" height="50" rx="5" fill="#007bff"/>
+            <text x="253" y="82" font-size="16" fill="white" font-weight="bold">N</text>
+            <text x="310" y="82" font-size="16" fill="white" font-weight="bold">S</text>
+            
+            <path d="M 170 75 L 240 75" stroke="#28a745" stroke-width="3" marker-end="url(#arrowgreen)"/>
+            
+            <!-- Repulsion N-N -->
+            <text x="150" y="160" text-anchor="middle" font-size="18" fill="#dc3545" font-weight="bold">❌ REPEL</text>
+            <rect x="50" y="180" width="80" height="50" rx="5" fill="#dc3545"/>
+            <rect x="130" y="180" width="40" height="50" rx="5" fill="#007bff"/>
+            <text x="80" y="212" font-size="16" fill="white" font-weight="bold">N</text>
+            <text x="143" y="212" font-size="16" fill="white" font-weight="bold">S</text>
+            
+            <text x="200" y="212" font-size="30">⚡</text>
+            
+            <rect x="240" y="180" width="40" height="50" rx="5" fill="#dc3545"/>
+            <rect x="280" y="180" width="80" height="50" rx="5" fill="#007bff"/>
+            <text x="253" y="212" font-size="16" fill="white" font-weight="bold">N</text>
+            <text x="310" y="212" font-size="16" fill="white" font-weight="bold">S</text>
+            
+            <path d="M 165 205 L 135 205" stroke="#dc3545" stroke-width="3" marker-end="url(#arrowred)"/>
+            <path d="M 245 205 L 275 205" stroke="#dc3545" stroke-width="3" marker-end="url(#arrowred)"/>
+            
+            <!-- Repulsion S-S -->
+            <rect x="50" y="270" width="40" height="50" rx="5" fill="#dc3545"/>
+            <rect x="90" y="270" width="80" height="50" rx="5" fill="#007bff"/>
+            <text x="63" y="302" font-size="16" fill="white" font-weight="bold">N</text>
+            <text x="120" y="302" font-size="16" fill="white" font-weight="bold">S</text>
+            
+            <text x="200" y="302" font-size="30">⚡</text>
+            
+            <rect x="240" y="270" width="80" height="50" rx="5" fill="#007bff"/>
+            <rect x="320" y="270" width="40" height="50" rx="5" fill="#dc3545"/>
+            <text x="270" y="302" font-size="16" fill="white" font-weight="bold">S</text>
+            <text x="333" y="302" font-size="16" fill="white" font-weight="bold">N</text>
+            
+            <path d="M 165 295 L 135 295" stroke="#dc3545" stroke-width="3" marker-end="url(#arrowred)"/>
+            <path d="M 245 295 L 275 295" stroke="#dc3545" stroke-width="3" marker-end="url(#arrowred)"/>
+            
+            <defs>
+              <marker id="arrowgreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <polygon points="0 0, 10 3, 0 6" fill="#28a745"/>
+              </marker>
+              <marker id="arrowred" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <polygon points="0 0, 10 3, 0 6" fill="#dc3545"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="highlight">
+          <h3>💡 Think of it Like This:</h3>
+          <p><strong>Unlike poles (N-S or S-N)</strong> are like best friends—they want to come together! 🤝</p>
+          <p><strong>Like poles (N-N or S-S)</strong> are like two people trying to use the same phone charger—they push each other away! 🙅‍♂️</p>
+        </div>
+
+        <h3>🎯 Property #4: Both Poles Have Equal Strength</h3>
+        <p>The North pole and South pole of a magnet have the <strong>same magnetic strength</strong>. Neither is weaker or stronger than the other!</p>
+
+        <h3>🎯 Property #5: Magnetic Force Can Pass Through Materials</h3>
+        <p>Here's something amazing: magnetic force is like a superpower that can work <strong>through non-magnetic materials</strong>!</p>
+
+        <div class="visual-box">
+          <h3>🎪 Magic Trick Explained!</h3>
+          <p>Have you seen someone move a paper clip without touching it? They put a paper clip on top of a table, hold a magnet underneath, and move it—the clip moves too!</p>
+          <svg width="400" height="200" viewBox="0 0 400 200">
+            <!-- Table surface -->
+            <rect x="50" y="80" width="300" height="5" fill="#8b4513"/>
+            <!-- Paper clip -->
+            <ellipse cx="200" cy="60" rx="15" ry="5" fill="#666"/>
+            <text x="220" y="65" font-size="14" fill="#333">📎 Paper clip</text>
+            <!-- Magnet below -->
+            <rect x="170" y="120" width="30" height="50" rx="3" fill="#dc3545"/>
+            <rect x="200" y="120" width="30" height="50" rx="3" fill="#007bff"/>
+            <text x="178" y="150" font-size="12" fill="white" font-weight="bold">N</text>
+            <text x="208" y="150" font-size="12" fill="white" font-weight="bold">S</text>
+            <text x="155" y="185" font-size="14" fill="#333">🧲 Magnet</text>
+            <!-- Magnetic field lines -->
+            <path d="M 185 115 Q 185 90 195 70" stroke="#667eea" stroke-width="2" fill="none" stroke-dasharray="5,5" opacity="0.7"/>
+            <path d="M 215 115 Q 215 90 205 70" stroke="#667eea" stroke-width="2" fill="none" stroke-dasharray="5,5" opacity="0.7"/>
+          </svg>
+          <p><strong>The magnetic force passes through the wooden table!</strong> However, if the table is too thick or if it's made of iron (a magnetic material), the force won't reach through as well.</p>
+        </div>
+
+        <div class="fun-fact">
+          <h3>🤯 Fun Fact #5</h3>
+          <p><strong>MRI Machines:</strong> Hospital MRI machines use super powerful magnets. The magnetic field is so strong that it can affect metallic objects from far away. That's why you have to remove all jewelry, watches, and phones before going near an MRI machine!</p>
+        </div>
+
+        <!-- Quiz -->
+        <div class="quiz">
+          <div class="quiz-question">🧩 Test Your Knowledge!</div>
+          <p><strong>1. You have two bar magnets. When you bring them together, they push each other away. What does this mean?</strong></p>
+          <div class="quiz-options">
+            <label class="quiz-option">
+              <input type="radio" name="q6" value="a"> The magnets are broken
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q6" value="b"> Like poles are facing each other
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q6" value="c"> Unlike poles are facing each other
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q6" value="d"> One magnet is stronger
+            </label>
+          </div>
+          <button class="quiz-btn" onclick="checkAnswer('q6', 'b', 'quiz6')">Check Answer</button>
+          <div id="quiz6" class="quiz-explanation">
+            <strong>✅ Correct!</strong> When magnets push away from each other (repel), it means like poles are facing each other (either N-N or S-S). Remember the rule: Like poles repel, unlike poles attract!
+          </div>
+        </div>
+
+        <div class="quiz">
+          <div class="quiz-question">🎯 Visual Challenge!</div>
+          <p><strong>Look at the arrangement below. What will happen?</strong></p>
+          <div style="text-align:center;margin:20px 0">
+            <svg width="300" height="100" viewBox="0 0 300 100">
+              <rect x="30" y="30" width="50" height="40" rx="3" fill="#dc3545"/>
+              <rect x="80" y="30" width="50" height="40" rx="3" fill="#007bff"/>
+              <text x="47" y="56" font-size="14" fill="white" font-weight="bold">N</text>
+              <text x="97" y="56" font-size="14" fill="white" font-weight="bold">S</text>
+              
+              <text x="155" y="55" font-size="24">→</text>
+              
+              <rect x="190" y="30" width="50" height="40" rx="3" fill="#007bff"/>
+              <rect x="240" y="30" width="50" height="40" rx="3" fill="#dc3545"/>
+              <text x="207" y="56" font-size="14" fill="white" font-weight="bold">S</text>
+              <text x="257" y="56" font-size="14" fill="white" font-weight="bold">N</text>
+            </svg>
+          </div>
+          <div class="quiz-options">
+            <label class="quiz-option">
+              <input type="radio" name="q7" value="a"> The magnets will attract each other
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q7" value="b"> The magnets will repel each other
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q7" value="c"> Nothing will happen
+            </label>
+          </div>
+          <button class="quiz-btn" onclick="checkAnswer('q7', 'a', 'quiz7')">Check Answer</button>
+          <div id="quiz7" class="quiz-explanation">
+            <strong>✅ Perfect!</strong> The magnets will attract each other because unlike poles are facing each other (S facing S, N facing N on the opposite ends means the middle has S-S facing). Wait, look again! The left magnet's South pole is facing the right magnet's South pole. So they will ATTRACT because unlike poles are closest to each other when you consider the ends that are nearest!
+          </div>
+        </div>
+      </div>
+
+      <!-- Magnetic Field Section -->
+      <div id="field" class="section hidden">
+        <h1>🌊 Magnetic Field</h1>
+        
+        <div class="highlight">
+          <h3>What is a Magnetic Field?</h3>
+          <p>The <span class="key-term">magnetic field</span> is the space or region around a magnet where its magnetic influence (effect) can be felt. It's like an invisible bubble of power around the magnet!</p>
+        </div>
+
+        <p>Think of it like this: Imagine a celebrity walking through a mall. Even though you can't see an invisible force, people nearby feel drawn to them - they turn their heads, take photos, get excited. The "celebrity effect" works in a certain area around them. Similarly, a magnetic field is the area where a magnet's "effect" works!</p>
+
+        <h3>📏 How Do We See Magnetic Fields?</h3>
+        <p>Since magnetic fields are invisible, scientists use <span class="key-term">magnetic field lines</span> (also called magnetic lines of force) to show them. These are imaginary lines that help us understand:</p>
+        <ul>
+          <li><strong>Direction:</strong> Which way the magnetic force points</li>
+          <li><strong>Strength:</strong> How strong the magnetic force is</li>
+        </ul>
+
+        <div class="visual-box">
+          <h3>🎨 Magnetic Field Around a Bar Magnet</h3>
+          <svg width="600" height="400" viewBox="0 0 600 400">
+            <!-- Bar magnet -->
+            <rect x="250" y="175" width="50" height="50" rx="5" fill="#007bff"/>
+            <rect x="300" y="175" width="50" height="50" rx="5" fill="#dc3545"/>
+            <text x="267" y="207" font-size="18" fill="white" font-weight="bold">S</text>
+            <text x="317" y="207" font-size="18" fill="white" font-weight="bold">N</text>
+            
+            <!-- Field lines -->
+            <!-- Top curves going N to S outside -->
+            <path d="M 350 190 Q 400 100 250 180" stroke="#4a90e2" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+            <path d="M 350 200 Q 450 150 250 190" stroke="#4a90e2" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+            <path d="M 350 210 Q 480 200 250 210" stroke="#4a90e2" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+            
+            <!-- Bottom curves -->
+            <path d="M 350 210 Q 400 300 250 220" stroke="#4a90e2" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+            <path d="M 350 200 Q 450 250 250 210" stroke="#4a90e2" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+            
+            <!-- Inside the magnet (S to N) -->
+            <path d="M 260 200 L 340 200" stroke="#ff6b6b" stroke-width="3" marker-end="url(#arrowred2)"/>
+            
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <polygon points="0 0, 10 3, 0 6" fill="#4a90e2"/>
+              </marker>
+              <marker id="arrowred2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <polygon points="0 0, 10 3, 0 6" fill="#ff6b6b"/>
+              </marker>
+            </defs>
+            
+            <!-- Labels -->
+            <text x="450" y="100" font-size="14" fill="#333" font-weight="bold">North pole (N)</text>
+            <text x="80" y="200" font-size="14" fill="#333" font-weight="bold">South pole (S)</text>
+            <text x="200" y="50" font-size="14" fill="#667eea">← Field lines go from N to S outside</text>
+            <text x="200" y="350" font-size="14" fill="#ff6b6b">Inside magnet: S to N →</text>
+          </svg>
+        </div>
+
+        <h3>📋 Important Rules About Magnetic Field Lines</h3>
+        <table>
+          <tr>
+            <th>Rule</th>
+            <th>What It Means</th>
+          </tr>
+          <tr>
+            <td><strong>Direction Outside</strong></td>
+            <td>Lines go from North pole to South pole (outside the magnet)</td>
+          </tr>
+          <tr>
+            <td><strong>Direction Inside</strong></td>
+            <td>Lines go from South pole to North pole (inside the magnet)</td>
+          </tr>
+          <tr>
+            <td><strong>Never Cross</strong></td>
+            <td>Magnetic field lines never intersect (cross) each other</td>
+          </tr>
+          <tr>
+            <td><strong>Closer = Stronger</strong></td>
+            <td>Where lines are close together, the field is stronger (near the poles!)</td>
+          </tr>
+          <tr>
+            <td><strong>Form Loops</strong></td>
+            <td>Field lines are closed continuous curves (they form complete loops)</td>
+          </tr>
+        </table>
+
+        <div class="warning">
+          <h3>🔍 Why Don't Field Lines Cross?</h3>
+          <p>If two field lines crossed, it would mean the magnetic force points in two different directions at the same spot - that's impossible! The force can only point in ONE direction at any location.</p>
+        </div>
+
+        <div class="fun-fact">
+          <h3>Fun Fact #6</h3>
+          <p><strong>See the Invisible!</strong> You can actually see magnetic field lines! Sprinkle iron filings (tiny iron pieces) on a paper placed over a magnet. The filings will arrange themselves along the field lines, making the invisible visible! It looks like the magnet has hairy arms reaching out!</p>
+        </div>
+
+        <div class="quiz">
+          <div class="quiz-question">Understanding Check!</div>
+          <p><strong>Where is the magnetic field strongest around a bar magnet?</strong></p>
+          <div class="quiz-options">
+            <label class="quiz-option">
+              <input type="radio" name="q8" value="a"> In the middle of the magnet
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q8" value="b"> Near the poles
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q8" value="c"> Far away from the magnet
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q8" value="d"> It's the same everywhere
+            </label>
+          </div>
+          <button class="quiz-btn" onclick="checkAnswer('q8', 'b', 'quiz8')">Check Answer</button>
+          <div id="quiz8" class="quiz-explanation">
+            <strong>Correct!</strong> The magnetic field is strongest near the poles of a magnet. You can tell because the magnetic field lines are very close together near the poles. The closer the lines, the stronger the field!
+          </div>
+        </div>
+      </div>
+
+      <!-- Earth's Magnetism Section -->
+      <div id="earth" class="section hidden">
+        <h1>🌍 Earth is a Giant Magnet!</h1>
+        
+        <p>Here's something mind-blowing: Our entire planet Earth behaves like a huge bar magnet! The Earth has its own magnetic field, which is why compasses work.</p>
+
+        <div class="visual-box">
+          <h3>🧭 Earth's Magnetic Field</h3>
+          <svg width="500" height="500" viewBox="0 0 500 500">
+            <!-- Earth -->
+            <circle cx="250" cy="250" r="120" fill="#4a90e2" opacity="0.7"/>
+            <circle cx="250" cy="250" r="110" fill="#2ecc71" opacity="0.6"/>
+            <circle cx="230" cy="230" r="40" fill="#3498db" opacity="0.5"/>
+            
+            <!-- Geographic poles -->
+            <circle cx="250" cy="135" r="5" fill="#333"/>
+            <text x="260" y="130" font-size="12" fill="#333" font-weight="bold">Geographic North Pole</text>
+            
+            <circle cx="250" cy="365" r="5" fill="#333"/>
+            <text x="260" y="375" font-size="12" fill="#333" font-weight="bold">Geographic South Pole</text>
+            
+            <!-- Magnetic poles (offset) -->
+            <circle cx="250" cy="155" r="8" fill="#dc3545"/>
+            <text x="135" y="160" font-size="12" fill="#dc3545" font-weight="bold">Magnetic South Pole</text>
+            <line x1="220" y1="158" x2="242" y2="158" stroke="#dc3545" stroke-width="2"/>
+            
+            <circle cx="250" cy="345" r="8" fill="#007bff"/>
+            <text x="135" y="350" font-size="12" fill="#007bff" font-weight="bold">Magnetic North Pole</text>
+            <line x1="220" y1="347" x2="242" y2="347" stroke="#007bff" stroke-width="2"/>
+            
+            <!-- Magnetic field lines -->
+            <ellipse cx="250" cy="250" rx="180" ry="200" fill="none" stroke="#667eea" stroke-width="2" opacity="0.6"/>
+            <ellipse cx="250" cy="250" rx="150" ry="170" fill="none" stroke="#667eea" stroke-width="2" opacity="0.6"/>
+            
+            <!-- Compass needle -->
+            <g transform="translate(400, 250)">
+              <line x1="0" y1="-20" x2="0" y2="20" stroke="#333" stroke-width="3"/>
+              <polygon points="0,-20 -5,-15 5,-15" fill="#dc3545"/>
+              <polygon points="0,20 -5,15 5,15" fill="#007bff"/>
+              <text x="10" y="-15" font-size="11" fill="#dc3545">N</text>
+              <text x="10" y="20" font-size="11" fill="#007bff">S</text>
+            </g>
+            <text x="350" y="280" font-size="12" fill="#333">Compass needle</text>
+          </svg>
+        </div>
+
+        <div class="highlight">
+          <h3>🤯 The Big Surprise!</h3>
+          <p><strong>Earth's magnetic poles are OPPOSITE to its geographic poles!</strong></p>
+          <ul>
+            <li>Earth's <strong>geographic North Pole</strong> is near Earth's <strong>magnetic SOUTH pole</strong></li>
+            <li>Earth's <strong>geographic South Pole</strong> is near Earth's <strong>magnetic NORTH pole</strong></li>
+          </ul>
+          <p>This is why the North pole of a compass needle points toward the geographic North - because opposite poles attract, and the compass's North pole is attracted to Earth's magnetic South pole (which is near the geographic North)!</p>
+        </div>
+
+        <h3>🧭 How Does a Compass Work?</h3>
+        <p>A compass has a small magnetized needle that can spin freely. The needle always aligns itself in the North-South direction because:</p>
+        <ol>
+          <li>The needle is a magnet with a North and South pole</li>
+          <li>Earth's magnetic field pulls on this needle</li>
+          <li>The needle rotates until it lines up with Earth's magnetic field lines</li>
+          <li>The North end of the needle points toward Earth's geographic North (magnetic South)</li>
+        </ol>
+
+        <div class="visual-box">
+          <h3>🎪 Real-Life Connection</h3>
+          <p><strong>Why Ancient Sailors Loved Compasses:</strong> Before GPS and smartphones, sailors navigated using the stars, Sun, Moon, and compasses. Even on cloudy days when they couldn't see the sky, the compass always pointed North, helping them find their way across oceans!</p>
+        </div>
+
+        <div class="fun-fact">
+          <h3>Fun Fact #7</h3>
+          <p><strong>What Causes Earth's Magnetism?</strong> Scientists believe Earth's magnetic field is caused by electric currents from the molten iron in Earth's outer core. As Earth rotates, the liquid iron moves and creates electric currents, which produce magnetic fields. It's like Earth has a giant electromagnet inside!</p>
+        </div>
+
+        <div class="warning">
+          <h3>🐦 Animals That Can Sense Magnetism!</h3>
+          <p>Some birds, butterflies, and even sea turtles can sense Earth's magnetic field! This ability is called <span class="key-term">magnetoreception</span>. Migratory birds use it like a built-in GPS to fly thousands of miles and find their way to the exact same place every year. Scientists think they have special cells containing magnetic minerals in their eyes or brains!</p>
+        </div>
+
+        <div class="quiz">
+          <div class="quiz-question">Brain Teaser!</div>
+          <p><strong>When a compass needle points North, which pole of the needle is actually pointing toward geographic North?</strong></p>
+          <div class="quiz-options">
+            <label class="quiz-option">
+              <input type="radio" name="q9" value="a"> The South pole of the needle
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q9" value="b"> The North pole of the needle
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q9" value="c"> Both poles
+            </label>
+          </div>
+          <button class="quiz-btn" onclick="checkAnswer('q9', 'b', 'quiz9')">Check Answer</button>
+          <div id="quiz9" class="quiz-explanation">
+            <strong>Correct!</strong> The North pole of the compass needle points toward geographic North. Here's why: Earth's magnetic South pole is near the geographic North pole, and since opposite poles attract, the North pole of the compass is attracted to it!
+          </div>
+        </div>
+      </div>
+
+      <!-- Making Magnets Section -->
+      <div id="making" class="section hidden">
+        <h1>🔨 How to Make Your Own Magnets!</h1>
+        
+        <p>Did you know you can turn a regular piece of iron into a magnet? There are several cool methods to do this!</p>
+
+        <h3>⚡ Method 1: Induction Method</h3>
+        <div class="highlight">
+          <p>When you bring a piece of iron very close to a magnet, the iron temporarily becomes a magnet itself! This is called <span class="key-term">induced magnetism</span>.</p>
+        </div>
+
+        <div class="visual-box">
+          <svg width="500" height="200" viewBox="0 0 500 200">
+            <!-- Magnet -->
+            <rect x="50" y="75" width="60" height="50" rx="5" fill="#007bff"/>
+            <rect x="110" y="75" width="60" height="50" rx="5" fill="#dc3545"/>
+            <text x="72" y="107" font-size="16" fill="white" font-weight="bold">S</text>
+            <text x="132" y="107" font-size="16" fill="white" font-weight="bold">N</text>
+            <text x="70" y="150" font-size="14" fill="#333">Bar Magnet</text>
+            
+            <!-- Iron piece -->
+            <rect x="200" y="80" width="100" height="40" rx="5" fill="#888" stroke="#333" stroke-width="2"/>
+            <text x="220" y="105" font-size="14" fill="white">Iron Piece</text>
+            
+            <!-- After induction -->
+            <text x="350" y="100" font-size="20">→</text>
+            
+            <rect x="380" y="80" width="50" height="40" rx="5" fill="#007bff" opacity="0.6"/>
+            <rect x="430" y="80" width="50" height="40" rx="5" fill="#dc3545" opacity="0.6"/>
+            <text x="397" y="105" font-size="14" fill="white" font-weight="bold">S</text>
+            <text x="447" y="105" font-size="14" fill="white" font-weight="bold">N</text>
+            <text x="390" y="140" font-size="12" fill="#333">Temporary magnet!</text>
+          </svg>
+          <p><strong>Problem:</strong> As soon as you remove the magnet, the iron loses its magnetism. The magnetism is temporary!</p>
+        </div>
+
+        <h3>✋ Method 2: Single-Touch Method</h3>
+        <p>This creates a <strong>more permanent</strong> magnet:</p>
+        <ol>
+          <li>Place a magnetic material (like an iron nail) on a flat surface</li>
+          <li>Take a bar magnet and stroke the material in ONE direction only</li>
+          <li>Use the SAME pole of the magnet each time</li>
+          <li>Lift the magnet up at the end and bring it back to the start (don't drag it backwards!)</li>
+          <li>Repeat 25-30 times</li>
+        </ol>
+
+        <div class="visual-box">
+          <svg width="500" height="200" viewBox="0 0 500 200">
+            <!-- Surface -->
+            <rect x="50" y="120" width="400" height="10" fill="#8b4513"/>
+            <!-- Iron piece -->
+            <rect x="100" y="100" width="250" height="20" rx="3" fill="#888"/>
+            <text x="200" y="95" font-size="12" fill="#333">Iron nail</text>
+            <!-- Magnet moving -->
+            <rect x="120" y="50" width="40" height="30" rx="3" fill="#007bff"/>
+            <rect x="160" y="50" width="40" height="30" rx="3" fill="#dc3545"/>
+            <text x="133" y="71" font-size="12" fill="white" font-weight="bold">S</text>
+            <text x="173" y="71" font-size="12" font-weight="bold">N</text>
+            <!-- Arrow showing direction -->
+            <path d="M 140 90 L 320 90" stroke="#dc3545" stroke-width="3" marker-end="url(#arrowred3)"/>
+            <text x="180" y="85" font-size="14" fill="#dc3545" font-weight="bold">Stroke in ONE direction →</text>
+            <defs>
+              <marker id="arrowred3" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <polygon points="0 0, 10 3, 0 6" fill="#dc3545"/>
+              </marker>
+            </defs>
+          </svg>
+          <p><strong>Key Rules:</strong></p>
+          <ul>
+            <li>Always use the SAME pole (don't flip the magnet)</li>
+            <li>Stroke in the SAME direction every time</li>
+          </ul>
+        </div>
+
+        <h3>🔄 Method 3: Double-Touch Method</h3>
+        <p>This method uses TWO magnets to make the process faster:</p>
+        <ol>
+          <li>Place the magnetic material on a flat surface</li>
+          <li>Take two bar magnets of equal strength</li>
+          <li>Place them at the CENTER with opposite poles</li>
+          <li>Stroke them outward toward the ends simultaneously</li>
+          <li>Repeat 25-30 times</li>
+        </ol>
+
+        <div class="visual-box">
+          <svg width="500" height="180" viewBox="0 0 500 180">
+            <!-- Iron piece -->
+            <rect x="100" y="80" width="300" height="20" rx="3" fill="#888" stroke="#333" stroke-width="2"/>
+            <text x="230" y="75" font-size="12" fill="#333">Iron piece</text>
+            <!-- Left magnet -->
+            <rect x="180" y="40" width="30" height="25" rx="3" fill="#dc3545"/>
+            <rect x="210" y="40" width="30" height="25" rx="3" fill="#007bff"/>
+            <text x="189" y="58" font-size="11" fill="white" font-weight="bold">N</text>
+            <text x="219" y="58" font-size="11" fill="white" font-weight="bold">S</text>
+            <!-- Right magnet -->
+            <rect x="260" y="40" width="30" height="25" rx="3" fill="#007bff"/>
+            <rect x="290" y="40" width="30" height="25" rx="3" fill="#dc3545"/>
+            <text x="269" y="58" font-size="11" fill="white" font-weight="bold">S</text>
+            <text x="299" y="58" font-size="11" fill="white" font-weight="bold">N</text>
+            <!-- Arrows -->
+            <path d="M 220 70 L 120 85" stroke="#667eea" stroke-width="3" marker-end="url(#arrowblue2)"/>
+            <path d="M 270 70 L 370 85" stroke="#667eea" stroke-width="3" marker-end="url(#arrowblue2)"/>
+            <text x="160" y="130" font-size="14" fill="#667eea" font-weight="bold">← Stroke outward →</text>
+            <defs>
+              <marker id="arrowblue2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                <polygon points="0 0, 10 3, 0 6" fill="#667eea"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+
+        <h3>⚡ Method 4: Electrical Method (Electromagnet)</h3>
+        <p>This creates a temporary magnet that only works when electricity flows:</p>
+        <ol>
+          <li>Take an iron nail</li>
+          <li>Wrap insulated copper wire around it many times (make a coil)</li>
+          <li>Connect the wire ends to a battery</li>
+          <li>When electricity flows, the nail becomes a magnet!</li>
+          <li>When you disconnect the battery, the magnetism stops</li>
+        </ol>
+
+        <div class="visual-box">
+          <svg width="500" height="300" viewBox="0 0 500 300">
+            <!-- Nail with coil -->
+            <rect x="150" y="120" width="200" height="20" fill="#888" stroke="#333" stroke-width="2"/>
+            <!-- Coil wraps -->
+            <ellipse cx="200" cy="130" rx="15" ry="25" fill="none" stroke="#ff8c00" stroke-width="3"/>
+            <ellipse cx="220" cy="130" rx="15" ry="25" fill="none" stroke="#ff8c00" stroke-width="3"/>
+            <ellipse cx="240" cy="130" rx="15" ry="25" fill="none" stroke="#ff8c00" stroke-width="3"/>
+            <ellipse cx="260" cy="130" rx="15" ry="25" fill="none" stroke="#ff8c00" stroke-width="3"/>
+            <ellipse cx="280" cy="130" rx="15" ry="25" fill="none" stroke="#ff8c00" stroke-width="3"/>
+            <ellipse cx="300" cy="130" rx="15" ry="25" fill="none" stroke="#ff8c00" stroke-width="3"/>
+            <!-- Wires to battery -->
+            <line x1="200" y1="155" x2="200" y2="200" stroke="#ff8c00" stroke-width="3"/>
+            <line x1="300" y1="155" x2="300" y2="200" stroke="#ff8c00" stroke-width="3"/>
+            <!-- Battery -->
+            <rect x="180" y="200" width="140" height="60" rx="5" fill="#ffd700" stroke="#333" stroke-width="2"/>
+            <rect x="190" y="210" width="15" height="40" fill="#dc3545"/>
+            <rect x="295" y="210" width="15" height="40" fill="#333"/>
+            <text x="220" y="235" font-size="14" fill="#333" font-weight="bold">BATTERY</text>
+            <text x="165" y="195" font-size="14" fill="#dc3545" font-weight="bold">+</text>
+            <text x="315" y="195" font-size="14" fill="#333" font-weight="bold">-</text>
+            <text x="200" y="50" font-size="14" fill="#333" font-weight="bold">Electromagnet</text>
+            <!-- Paper clips attracted -->
+            <ellipse cx="360" cy="125" rx="8" ry="3" fill="#666"/>
+            <ellipse cx="360" cy="135" rx="8" ry="3" fill="#666"/>
+            <text x="370" y="132" font-size="12" fill="#333">📎 Attracted!</text>
+          </svg>
+        </div>
+
+        <div class="warning">
+          <h3>⚠️ Safety Note!</h3>
+          <p>When making an electromagnet, the nail can get HOT after electricity flows for a while. Always do this with adult supervision and don't touch the nail immediately after disconnecting the battery!</p>
+        </div>
+
+        <div class="fun-fact">
+          <h3>Fun Fact #8</h3>
+          <p><strong>Electromagnets in Real Life:</strong> Electric bells, motors, loudspeakers, and MRI machines all use electromagnets! The advantage? You can turn them on and off, and make them stronger or weaker by changing the electric current.</p>
+        </div>
+
+        <div class="quiz">
+          <div class="quiz-question">Method Comparison!</div>
+          <p><strong>Which method creates a TEMPORARY magnet that loses magnetism as soon as you remove the power?</strong></p>
+          <div class="quiz-options">
+            <label class="quiz-option">
+              <input type="radio" name="q10" value="a"> Single-touch method
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q10" value="b"> Double-touch method
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q10" value="c"> Electrical method
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q10" value="d"> All methods
+            </label>
+          </div>
+          <button class="quiz-btn" onclick="checkAnswer('q10', 'c', 'quiz10')">Check Answer</button>
+          <div id="quiz10" class="quiz-explanation">
+            <strong>Correct!</strong> The electrical method (electromagnet) creates temporary magnetism. When you stop the electric current, the iron nail stops being a magnet. This is actually useful - you can control when it's magnetic! The single-touch and double-touch methods create more permanent magnets.
+          </div>
+        </div>
+      </div>
+
+      <!-- Permanent vs Temporary Section -->
+      <div id="types" class="section hidden">
+        <h1>⏰ Permanent vs. Temporary Magnets</h1>
+        
+        <p>Not all magnets are created equal! Some last forever, while others are only magnetic sometimes.</p>
+
+        <h3>🎯 Permanent Magnets</h3>
+        <div class="highlight">
+          <p><span class="key-term">Permanent magnets</span> are those that retain magnetism for a very long period of time (years and years!).</p>
+        </div>
+
+        <div class="visual-box">
+          <h3>📋 Facts About Permanent Magnets</h3>
+          <table>
+            <tr>
+              <th>Property</th>
+              <th>Details</th>
+            </tr>
+            <tr>
+              <td><strong>Duration</strong></td>
+              <td>Stay magnetic for years (almost forever if handled properly)</td>
+            </tr>
+            <tr>
+              <td><strong>Materials</strong></td>
+              <td>Made from alloys like alnico (aluminum + nickel + cobalt), or steel (iron + carbon)</td>
+            </tr>
+            <tr>
+              <td><strong>Strength</strong></td>
+              <td>Strong and reliable</td>
+            </tr>
+            <tr>
+              <td><strong>Examples</strong></td>
+              <td>Fridge magnets, bar magnets in lab, magnetic door latches</td>
+            </tr>
+          </table>
+        </div>
+
+        <p><strong>Most Common Materials:</strong></p>
+        <ul>
+          <li><strong>Alnico</strong> - A mix of Aluminum, Nickel, and Cobalt (+ iron)</li>
+          <li><strong>Steel</strong> - Iron mixed with carbon</li>
+          <li>These are strong, long-lasting magnets used in most applications</li>
+        </ul>
+
+        <h3>⏱️ Temporary Magnets</h3>
+        <div class="highlight">
+          <p><span class="key-term">Temporary magnets</span> are those that retain magnetism only for a short period of time.</p>
+        </div>
+
+        <div class="visual-box">
+          <h3>📋 Facts About Temporary Magnets</h3>
+          <table>
+            <tr>
+              <th>Property</th>
+              <th>Details</th>
+            </tr>
+            <tr>
+              <td><strong>Duration</strong></td>
+              <td>Lose magnetism quickly when the external influence is removed</td>
+            </tr>
+            <tr>
+              <td><strong>How Created</strong></td>
+              <td>By placing near another magnet (induction) or by electric current (electromagnets)</td>
+            </tr>
+            <tr>
+              <td><strong>Materials</strong></td>
+              <td>Soft iron (iron that can be easily magnetized and demagnetized)</td>
+            </tr>
+            <tr>
+              <td><strong>Examples</strong></td>
+              <td>Electromagnets, paper clips picked up by magnets, iron nails near magnets</td>
+            </tr>
+          </table>
+        </div>
+
+        <h3>🔌 Special Type: Electromagnets</h3>
+        <p>An <span class="key-term">electromagnet</span> is a temporary magnet whose magnetic property is due to the flow of electric current.</p>
+
+        <div class="highlight">
+          <h3>How Electromagnets Work</h3>
+          <ul>
+            <li><strong>ON:</strong> When electricity flows through the wire coil, the iron core becomes magnetic</li>
+            <li><strong>OFF:</strong> When electricity stops, the iron core stops being magnetic</li>
+            <li><strong>Adjustable:</strong> More electricity = stronger magnet; less electricity = weaker magnet</li>
+            <li><strong>Adjustable:</strong> More coils = stronger magnet</li>
+          </ul>
+        </div>
+
+        <div class="visual-box">
+          <h3>🆚 Quick Comparison</h3>
+          <svg width="600" height="300" viewBox="0 0 600 300">
+            <!-- Permanent Magnet -->
+            <text x="100" y="30" font-size="18" fill="#28a745" font-weight="bold" text-anchor="middle">Permanent Magnet</text>
+            <rect x="40" y="50" width="60" height="40" rx="5" fill="#007bff"/>
+            <rect x="100" y="50" width="60" height="40" rx="5" fill="#dc3545"/>
+            <text x="62" y="76" font-size="14" fill="white" font-weight="bold">S</text>
+            <text x="122" y="76" font-size="14" fill="white" font-weight="bold">N</text>
+            <text x="100" y="110" font-size="12" fill="#333" text-anchor="middle">Always magnetic</text>
+            <text x="100" y="130" font-size="12" fill="#333" text-anchor="middle">⏰ Lasts years</text>
+            
+            <!-- Temporary Magnet (Electromagnet) -->
+            <text x="400" y="30" font-size="18" fill="#dc3545" font-weight="bold" text-anchor="middle">Temporary Magnet</text>
+            <!-- With power -->
+            <g transform="translate(330, 50)">
+              <rect x="0" y="0" width="60" height="40" rx="5" fill="#007bff" opacity="0.7"/>
+              <rect x="60" y="0" width="60" height="40" rx="5" fill="#dc3545" opacity="0.7"/>
+              <text x="22" y="26" font-size="14" fill="white" font-weight="bold">S</text>
+              <text x="82" y="26" font-size="14" fill="white" font-weight="bold">N</text>
+              <ellipse cx="30" cy="-15" rx="25" ry="10" fill="none" stroke="#ff8c00" stroke-width="2"/>
+              <ellipse cx="90" cy="-15" rx="25" ry="10" fill="none" stroke="#ff8c00" stroke-width="2"/>
+              <text x="50" y="-20" font-size="11" fill="#ff8c00" font-weight="bold">Coil</text>
+            </g>
+            <text x="400" y="110" font-size="12" fill="#333" text-anchor="middle">⚡ Power ON: Magnetic</text>
+            
+            <!-- Without power -->
+            <rect x="350" y="140" width="100" height="30" rx="5" fill="#888"/>
+            <text x="400" y="180" font-size="12" fill="#333" text-anchor="middle">🔌 Power OFF: Not magnetic</text>
+          </svg>
+        </div>
+
+        <div class="fun-fact">
+          <h3>Fun Fact #9</h3>
+          <p><strong>Why Iron Works Best for Temporary Magnets:</strong> Iron gets magnetized very easily and also loses magnetism very easily. It's like a sponge that soaks up "magnetism" quickly and releases it quickly too! This makes iron perfect for electromagnets where you want to control when it's magnetic.</p>
+        </div>
+
+        <div class="warning">
+          <h3>🎓 Important Distinction!</h3>
+          <p>Magnets made by single-touch, double-touch methods are <strong>MORE permanent</strong> than electromagnets, but they can still gradually lose magnetism over time if not cared for properly. That's why we also need to learn how to store magnets correctly!</p>
+        </div>
+
+        <div class="quiz">
+          <div class="quiz-question">Understanding Check!</div>
+          <p><strong>Ravi thinks electromagnets should be classified as permanent magnets because they're made of iron and are very strong. Is he correct?</strong></p>
+          <div class="quiz-options">
+            <label class="quiz-option">
+              <input type="radio" name="q11" value="a"> Yes, because they are strong
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q11" value="b"> Yes, because they contain iron
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q11" value="c"> No, because they only work when electric current flows
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q11" value="d"> Yes, because they can attract many objects
+            </label>
+          </div>
+          <button class="quiz-btn" onclick="checkAnswer('q11', 'c', 'quiz11')">Check Answer</button>
+          <div id="quiz11" class="quiz-explanation">
+            <strong>Correct!</strong> Ravi is not correct. Even though electromagnets can be strong and contain iron, they are TEMPORARY magnets because they only work when electric current is flowing through the coil. The moment you stop the current, they lose their magnetism. Permanent magnets stay magnetic without needing any external power!
+          </div>
+        </div>
+      </div>
+
+      <!-- Storage Section -->
+      <div id="storage" class="section hidden">
+        <h1>📦 How to Store and Care for Magnets</h1>
+        
+        <p>Magnets can lose their power if not stored properly! Here's how to keep them strong.</p>
+
+        <h3>⚠️ How Magnets Lose Their Power (Demagnetization)</h3>
+        <p>A magnet can become demagnetized (lose magnetism) in several ways:</p>
+
+        <div class="visual-box">
+          <h3>🚫 Ways Magnets Lose Power</h3>
+          <table>
+            <tr>
+              <th>Action</th>
+              <th>Why It Causes Demagnetization</th>
+            </tr>
+            <tr>
+              <td>🔨 <strong>Hammering or hitting</strong></td>
+              <td>The impact shakes up the internal structure and randomizes the magnetic domains</td>
+            </tr>
+            <tr>
+              <td>📉 <strong>Dropping from height</strong></td>
+              <td>The shock from impact disturbs the alignment of magnetic particles</td>
+            </tr>
+            <tr>
+              <td>🔥 <strong>Heating to high temperature</strong></td>
+              <td>Heat gives particles energy to move randomly, destroying magnetic alignment</td>
+            </tr>
+            <tr>
+              <td>🧲 <strong>Storing with poles free</strong></td>
+              <td>Over time, magnets "self-demagnetize" if left without magnetic keepers</td>
+            </tr>
+            <tr>
+              <td>⚡ <strong>Rough handling</strong></td>
+              <td>Physical stress can gradually weaken the magnetic properties</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="warning">
+          <h3>🔥 Temperature Warning!</h3>
+          <p>If you heat a magnet to a very high temperature, it can lose its magnetism PERMANENTLY! Different magnets lose magnetism at different temperatures, but for many common magnets, temperatures above 80°C (176°F) can start causing problems.</p>
+        </div>
+
+        <h3>✅ Proper Storage Methods</h3>
+        <p>To prevent magnets from losing their power, always store them with <span class="key-term">magnetic keepers</span>.</p>
+
+        <div class="visual-box">
+          <h3>What is a Magnetic Keeper?</h3>
+          <p>A <span class="key-term">magnetic keeper</span> is a soft iron bar placed across the poles of a magnet. It completes the magnetic circuit and helps the magnet maintain its strength!</p>
+          
+          <svg width="600" height="400" viewBox="0 0 600 400">
+            <!-- Bar Magnets Storage -->
+            <text x="150" y="30" font-size="16" fill="#333" font-weight="bold" text-anchor="middle">Storing Bar Magnets</text>
+            <!-- Two bar magnets with keeper -->
+            <rect x="70" y="60" width="50" height="40" rx="3" fill="#007bff"/>
+            <rect x="120" y="60" width="50" height="40" rx="3" fill="#dc3545"/>
+            <text x="88" y="86" font-size="14" fill="white" font-weight="bold">S</text>
+            <text x="138" y="86" font-size="14" fill="white" font-weight="bold">N</text>
+            
+            <rect x="70" y="120" width="50" height="40" rx="3" fill="#dc3545"/>
+            <rect x="120" y="120" width="50" height="40" rx="3" fill="#007bff"/>
+            <text x="88" y="146" font-size="14" fill="white" font-weight="bold">N</text>
+            <text x="138" y="146" font-size="14" fill="white" font-weight="bold">S</text>
+            
+            <!-- Keepers -->
+            <rect x="60" y="50" width="120" height="10" fill="#888" stroke="#333" stroke-width="2"/>
+            <rect x="60" y="160" width="120" height="10" fill="#888" stroke="#333" stroke-width="2"/>
+            <text x="110" y="195" font-size="12" fill="#333" text-anchor="middle">Magnetic Keepers</text>
+            <text x="110" y="210" font-size="11" fill="#28a745" text-anchor="middle">✓ Opposite poles together</text>
+            
+            <!-- Horseshoe Magnet Storage -->
+            <text x="450" y="30" font-size="16" fill="#333" font-weight="bold" text-anchor="middle">Storing Horseshoe Magnet</text>
+            <!-- Horseshoe -->
+            <path d="M 380 80 Q 370 80 370 100 L 370 140 L 385 140 L 385 100 Q 385 90 390 90 L 450 90 Q 455 90 455 100 L 455 140 L 470 140 L 470 100 Q 470 80 460 80 Z" fill="#dc3545"/>
+            <path d="M 390 90 L 390 80 L 450 80 L 450 90 Z" fill="#007bff"/>
+            <text x="375" y="130" font-size="12" fill="white" font-weight="bold">S</text>
+            <text x="455" y="130" font-size="12" fill="white" font-weight="bold">N</text>
+            
+            <!-- Single keeper -->
+            <rect x="375" y="145" width="85" height="10" fill="#888" stroke="#333" stroke-width="2"/>
+            <text x="420" y="180" font-size="12" fill="#333" text-anchor="middle">One Keeper</text>
+            <text x="420" y="195" font-size="11" fill="#28a745" text-anchor="middle">✓ Connects both poles</text>
+            
+            <!-- Wrong way example -->
+            <text x="300" y="260" font-size="16" fill="#dc3545" font-weight="bold" text-anchor="middle">❌ WRONG WAY</text>
+            <rect x="250" y="280" width="50" height="40" rx="3" fill="#007bff"/>
+            <rect x="300" y="280" width="50" height="40" rx="3" fill="#dc3545"/>
+            <text x="268" y="306" font-size="14" fill="white" font-weight="bold">S</text>
+            <text x="318" y="306" font-size="14" fill="white" font-weight="bold">N</text>
+            <text x="300" y="345" font-size="12" fill="#dc3545" text-anchor="middle">No keeper - will weaken!</text>
+          </svg>
+        </div>
+
+        <h3>📋 Storage Rules Summary</h3>
+        <div class="highlight">
+          <ol>
+            <li><strong>Bar Magnets:</strong> Store in pairs with opposite poles facing each other, with keepers at both ends</li>
+            <li><strong>Horseshoe Magnets:</strong> Use ONE keeper connecting both poles</li>
+            <li><strong>Keep away from heat sources</strong></li>
+            <li><strong>Handle gently</strong> - don't drop or hit them</li>
+            <li><strong>Store in a dry place</strong> - moisture can cause rust on iron parts</li>
+          </ol>
+        </div>
+
+        <div class="fun-fact">
+          <h3>Fun Fact #10</h3>
+          <p><strong>Why Keepers Work:</strong> When you place a keeper across a magnet's poles, the magnetic field lines can flow through the keeper instead of spreading out into the air. This creates a closed magnetic circuit, which helps the magnet maintain its strength. It's like giving the magnet a shortcut path for its magnetic field!</p>
+        </div>
+
+        <div class="quiz">
+          <div class="quiz-question">Safety & Storage Quiz!</div>
+          <p><strong>Manuj left some magnets with their poles free for a few days. What do you think would have happened?</strong></p>
+          <div class="quiz-options">
+            <label class="quiz-option">
+              <input type="radio" name="q12" value="a"> Nothing - magnets last forever
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q12" value="b"> The magnets likely lost some magnetism (self-demagnetization)
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q12" value="c"> The magnets became stronger
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q12" value="d"> The poles switched places
+            </label>
+          </div>
+          <button class="quiz-btn" onclick="checkAnswer('q12', 'b', 'quiz12')">Check Answer</button>
+          <div id="quiz12" class="quiz-explanation">
+            <strong>Correct!</strong> When magnets are left with their poles free (without magnetic keepers), they gradually lose some of their magnetism over time. This process is called self-demagnetization. The magnetic field spreading into the air weakens the magnet. Using magnetic keepers helps prevent this!
+          </div>
+        </div>
+      </div>
+
+      <!-- Uses Section -->
+      <div id="uses" class="section hidden">
+        <h1>🎮 Amazing Uses of Magnets in Daily Life</h1>
+        
+        <p>Magnets are EVERYWHERE in your daily life - you probably use dozens of magnets every day without even realizing it!</p>
+
+        <h3>🏠 Magnets at Home</h3>
+        <div class="visual-box">
+          <table>
+            <tr>
+              <th>Item</th>
+              <th>How Magnets Are Used</th>
+            </tr>
+            <tr>
+              <td>🚪 <strong>Refrigerator Doors</strong></td>
+              <td>Magnetic strips in the door seal keep it shut tight to maintain cold temperature</td>
+            </tr>
+            <tr>
+              <td>📱 <strong>Mobile Phones</strong></td>
+              <td>Speakers use magnets to produce sound; some phones have magnetic charging</td>
+            </tr>
+            <tr>
+              <td>💻 <strong>Computers</strong></td>
+              <td>Hard drives use magnets to store all your photos, games, and files!</td>
+            </tr>
+            <tr>
+              <td>📺 <strong>TVs & Speakers</strong></td>
+              <td>Magnets help convert electrical signals into sound you can hear</td>
+            </tr>
+            <tr>
+              <td>🔔 <strong>Electric Bells</strong></td>
+              <td>Electromagnets make the hammer hit the bell to create the ringing sound</td>
+            </tr>
+            <tr>
+              <td>🎮 <strong>Toys</strong></td>
+              <td>Magnetic building blocks, magnetic fishing games, levitating toys</td>
+            </tr>
+          </table>
+        </div>
+
+        <h3>🧭 Navigation & Travel</h3>
+        <div class="highlight">
+          <p><strong>Magnetic Compass:</strong> Used by hikers, sailors, and pilots to find direction. The magnetized needle always points North-South because it aligns with Earth's magnetic field!</p>
+        </div>
+
+        <div class="visual-box">
+          <svg width="400" height="300" viewBox="0 0 400 300">
+            <!-- Compass -->
+            <circle cx="200" cy="150" r="80" fill="#f8f9fa" stroke="#333" stroke-width="3"/>
+            <circle cx="200" cy="150" r="70" fill="white" stroke="#333" stroke-width="1"/>
+            <!-- Direction markers -->
+            <text x="200" y="90" text-anchor="middle" font-size="20" fill="#dc3545" font-weight="bold">N</text>
+            <text x="200" y="220" text-anchor="middle" font-size="20" fill="#333" font-weight="bold">S</text>
+            <text x="270" y="157" text-anchor="middle" font-size="20" fill="#333" font-weight="bold">E</text>
+            <text x="130" y="157" text-anchor="middle" font-size="20" fill="#333" font-weight="bold">W</text>
+            <!-- Needle -->
+            <line x1="200" y1="150" x2="200" y2="100" stroke="#dc3545" stroke-width="4"/>
+            <line x1="200" y1="150" x2="200" y2="200" stroke="#007bff" stroke-width="4"/>
+            <polygon points="200,95 195,105 205,105" fill="#dc3545"/>
+            <circle cx="200" cy="150" r="5" fill="#333"/>
+          </svg>
+        </div>
+
+        <h3>💳 Storing Information</h3>
+        <p>The black magnetic strip on credit cards, debit cards, and hotel room keys stores information magnetically! When you swipe the card, a machine reads the magnetic pattern.</p>
+
+        <div class="warning">
+          <h3>⚠️ Why You Shouldn't Put Magnets Near Electronics!</h3>
+          <p>Strong magnets can damage:</p>
+          <ul>
+            <li><strong>Credit cards:</strong> Can erase the magnetic strip</li>
+            <li><strong>Mobile phones:</strong> Can interfere with internal components</li>
+            <li><strong>Computers:</strong> Can damage hard drives and corrupt data</li>
+            <li><strong>TVs:</strong> Can cause color distortion</li>
+          </ul>
+          <p>Keep magnets away from these devices to prevent damage!</p>
+        </div>
+
+        <h3>🏥 Medical Uses</h3>
+        <div class="visual-box">
+          <h3>MRI (Magnetic Resonance Imaging)</h3>
+          <p>MRI machines use super powerful electromagnets to take detailed pictures inside your body without any surgery! The magnets are so strong that:</p>
+          <ul>
+            <li>You must remove all metal objects before going near the machine</li>
+            <li>People with metal implants sometimes can't use MRI</li>
+            <li>The magnetic field can be 40,000 times stronger than Earth's magnetic field!</li>
+          </ul>
+        </div>
+
+        <h3>🏭 Industrial & Transportation Uses</h3>
+        <div class="visual-box">
+          <table>
+            <tr>
+              <th>Application</th>
+              <th>How It Works</th>
+            </tr>
+            <tr>
+              <td>🏗️ <strong>Cranes & Scrap Yards</strong></td>
+              <td>Giant electromagnets lift heavy iron and steel objects. Turn off power to drop them!</td>
+            </tr>
+            <tr>
+              <td>🚄 <strong>Maglev Trains</strong></td>
+              <td>Magnetic levitation makes trains float above tracks - no friction, super fast (350+ km/h)!</td>
+            </tr>
+            <tr>
+              <td>⚙️ <strong>Motors & Generators</strong></td>
+              <td>Convert electrical energy to motion (motors) or motion to electricity (generators)</td>
+            </tr>
+            <tr>
+              <td>♻️ <strong>Recycling Centers</strong></td>
+              <td>Separate magnetic metals (iron, steel) from non-magnetic materials (aluminum, plastic)</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="fun-fact">
+          <h3>Fun Fact #11</h3>
+          <p><strong>Maglev Trains:</strong> These trains use powerful magnets to levitate (float) above the track. Since there's no contact with the track, there's almost no friction! They can reach speeds over 600 km/h in tests. The fastest one recorded went 603 km/h - that's faster than most airplanes fly when taking off!</p>
+        </div>
+
+        <h3>🎯 Scientific Applications</h3>
+        <ul>
+          <li><strong>Particle accelerators:</strong> Use magnets to guide particles at nearly the speed of light</li>
+          <li><strong>Laboratory equipment:</strong> Magnetic stirrers mix liquids without touching them</li>
+          <li><strong>Research:</strong> Study materials and their magnetic properties</li>
+        </ul>
+
+        <div class="highlight">
+          <h3>🎪 Fun Experiment: Magnetic Fishing Game!</h3>
+          <p><strong>Make your own magnetic fishing game:</strong></p>
+          <ol>
+            <li>Cut fish shapes from paper</li>
+            <li>Attach paper clips to each fish</li>
+            <li>Tie a magnet to a string on a stick (fishing rod)</li>
+            <li>Try to "catch" fish by attracting the paper clips!</li>
+          </ol>
+        </div>
+
+        <div class="quiz">
+          <div class="quiz-question">Real-World Application!</div>
+          <p><strong>A recycling center needs to separate iron and steel cans from aluminum cans. What tool should they use?</strong></p>
+          <div class="quiz-options">
+            <label class="quiz-option">
+              <input type="radio" name="q13" value="a"> Sort them by hand
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q13" value="b"> Use a large magnet or electromagnet
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q13" value="c"> Melt them to see which melts first
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q13" value="d"> Use a color sorter
+            </label>
+          </div>
+          <button class="quiz-btn" onclick="checkAnswer('q13', 'b', 'quiz13')">Check Answer</button>
+          <div id="quiz13" class="quiz-explanation">
+            <strong>Perfect!</strong> They should use a large magnet or electromagnet. Iron and steel are magnetic, so they'll be attracted to the magnet. Aluminum is NOT magnetic, so it won't be attracted. This makes separation quick and easy! This is actually how real recycling centers work.
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcards Section -->
+      <div id="flashcards" class="section hidden">
+        <h1>🎴 Study Flashcards</h1>
+        <p>Click on any flashcard to flip it and see the answer!</p>
+        
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="card-face card-front">
+              <strong>What is magnetism?</strong>
+            </div>
+            <div class="card-face card-back">
+              The invisible force that attracts magnetic materials like iron, nickel, and cobalt. It's a non-contact force!
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="card-face card-front">
+              <strong>What are the two poles of a magnet?</strong>
+            </div>
+            <div class="card-face card-back">
+              North Pole (N) and South Pole (S). They always come in pairs and have equal strength!
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="card-face card-front">
+              <strong>What is the rule for magnetic attraction and repulsion?</strong>
+            </div>
+            <div class="card-face card-back">
+              LIKE poles REPEL (N-N or S-S push away)<br>UNLIKE poles ATTRACT (N-S or S-N pull together)
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="card-face card-front">
+              <strong>What is a magnetic field?</strong>
+            </div>
+            <div class="card-face card-back">
+              The space or region around a magnet where its magnetic force can be felt. Represented by magnetic field lines.
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="card-face card-front">
+              <strong>Which metals are magnetic?</strong>
+            </div>
+            <div class="card-face card-back">
+              Remember FANCy: Iron (Fe), Alloys of iron, Nickel (N), and Cobalt (C)
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="card-face card-front">
+              <strong>What happens if you break a magnet in half?</strong>
+            </div>
+            <div class="card-face card-back">
+              Each piece becomes a new magnet with its own North and South poles. You can never separate the poles!
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="card-face card-front">
+              <strong>What is lodestone?</strong>
+            </div>
+            <div class="card-face card-back">
+              A naturally occurring magnetic rock containing magnetite. It was the first magnet discovered by humans!
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="card-face card-front">
+              <strong>What is an electromagnet?</strong>
+            </div>
+            <div class="card-face card-back">
+              A temporary magnet made by passing electric current through a coil of wire wrapped around iron. It only works when electricity flows!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Quiz Section -->
+      <div id="final-quiz" class="section hidden">
+        <h1>🏆 Final Challenge Quiz</h1>
+        <p>Test everything you've learned! Good luck! 🍀</p>
+
+        <div class="progress-container">
+          <div class="progress-bar" id="quiz-progress">0%</div>
+        </div>
+
+        <div class="quiz">
+          <div class="quiz-question">Question 1: What force allows magnets to attract objects without touching them?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="final1" value="a"> Gravitational force</label>
+            <label class="quiz-option"><input type="radio" name="final1" value="b"> Magnetic force</label>
+            <label class="quiz-option"><input type="radio" name="final1" value="c"> Contact force</label>
+            <label class="quiz-option"><input type="radio" name="final1" value="d"> Friction</label>
+          </div>
+        </div>
+
+        <div class="quiz">
+          <div class="quiz-question">Question 2: Which of these materials will NOT be attracted to a magnet?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="final2" value="a"> Iron nail</label>
+            <label class="quiz-option"><input type="radio" name="final2" value="b"> Nickel coin</label>
+            <label class="quiz-option"><input type="radio" name="final2" value="c"> Aluminum foil</label>
+            <label class="quiz-option"><input type="radio" name="final2" value="d"> Steel pin</label>
+          </div>
+        </div>
+
+        <div class="quiz">
+          <div class="quiz-question">Question 3: If you bring the North pole of one magnet near the North pole of another magnet, what happens?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="final3" value="a"> They attract</label>
+            <label class="quiz-option"><input type="radio" name="final3" value="b"> They repel</label>
+            <label class="quiz-option"><input type="radio" name="final3" value="c"> Nothing happens</label>
+            <label class="quiz-option"><input type="radio" name="final3" value="d"> One magnet breaks</label>
+          </div>
+        </div>
+
+        <div class="quiz">
+          <div class="quiz-question">Question 4: What are magnetic field lines?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="final4" value="a"> Physical strings attached to magnets</label>
+            <label class="quiz-option"><input type="radio" name="final4" value="b"> Imaginary lines showing the direction and strength of magnetic force</label>
+            <label class="quiz-option"><input type="radio" name="final4" value="c"> Lines drawn on magnets</label>
+            <label class="quiz-option"><input type="radio" name="final4" value="d"> Wires connecting magnets</label>
+          </div>
+        </div>
+
+        <div class="quiz">
+          <div class="quiz-question">Question 5: Earth behaves like a giant magnet. Where is Earth's magnetic North pole located?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="final5" value="a"> At the geographic North Pole</label>
+            <label class="quiz-option"><input type="radio" name="final5" value="b"> Near the geographic South Pole</label>
+            <label class="quiz-option"><input type="radio" name="final5" value="c"> At the equator</label>
+            <label class="quiz-option"><input type="radio" name="final5" value="d"> It keeps moving</label>
+          </div>
+        </div>
+
+        <button class="quiz-btn" onclick="calculateFinalScore()" style="display:block;margin:20px auto;font-size:1.2em;padding:15px 40px">Submit Final Quiz</button>
+        
+        <div id="final-score" style="display:none;text-align:center;margin:30px 0">
+          <h2 style="color:#667eea">Your Score: <span id="score-value"></span>/5</h2>
+          <p id="score-message" style="font-size:1.2em;margin:20px 0"></p>
+          <div id="score-details"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="logo-container" id="footer-cube"></div>
+      <h3 style="font-size:1.8em;margin-bottom:15px;">insights3D</h3>
+      <p style="font-size:1em;margin-bottom:20px;opacity:.9;">Interactive Study Guides | Data-Driven. Digital. Decoded by AI</p>
+      <p style="font-size:1.1em;margin-bottom:10px;">© Copyright Insights3d.com</p>
+      <p style="font-size:1em;">Contact <a href="mailto:aneesh@insights3d.com" class="footer-link">aneesh@insights3d.com</a> for custom study guides</p>
+    </div>
+  </div>
+
+  <script>
+    // Render cubes
+    function renderCube({ target, size = 80, emojis = ['📊','💡','🔍','📈','🎯','🌍'] } = {}) {
+      const root = (typeof target === 'string') ? document.querySelector(target) : target;
+      if (!root) return;
+      const cube = document.createElement('div');
+      cube.className = 'cube';
+      cube.style.setProperty('--cube-size', size + 'px');
+      const faceClasses = ['front','back','left','right','top','bottom'];
+      faceClasses.forEach((cls, i) => {
+        const face = document.createElement('div');
+        face.className = 'cube-face ' + cls;
+        face.textContent = emojis[i] || '';
+        cube.appendChild(face);
+      });
+      root.appendChild(cube);
+    }
+
+    renderCube({ target: '#header-cube', size: 80 });
+    renderCube({ target: '#footer-cube', size: 50 });
+
+    // Section navigation
+    function showSection(sectionId) {
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(section => section.classList.add('hidden'));
+      const targetSection = document.getElementById(sectionId);
+      if (targetSection) {
+        targetSection.classList.remove('hidden');
+        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Quiz answer checking
+    function checkAnswer(questionName, correctAnswer, explanationId) {
+      const selected = document.querySelector(`input[name="${questionName}"]:checked`);
+      if (!selected) {
+        alert('Please select an answer first!');
+        return;
+      }
+      
+      const options = document.querySelectorAll(`input[name="${questionName}"]`);
+      options.forEach(option => {
+        const label = option.parentElement;
+        label.classList.remove('selected', 'correct', 'incorrect');
+        if (option.checked) {
+          if (option.value === correctAnswer) {
+            label.classList.add('correct');
+          } else {
+            label.classList.add('incorrect');
+          }
+        } else if (option.value === correctAnswer) {
+          label.classList.add('correct');
+        }
+      });
+      
+      const explanation = document.getElementById(explanationId);
+      if (explanation) {
+        explanation.classList.add('show');
+      }
+    }
+
+    // Final quiz scoring
+    function calculateFinalScore() {
+      const answers = {
+        final1: 'b',
+        final2: 'c',
+        final3: 'b',
+        final4: 'b',
+        final5: 'b'
+      };
+      
+      let score = 0;
+      let details = '';
+      
+      for (let [question, correctAnswer] of Object.entries(answers)) {
+        const selected = document.querySelector(`input[name="${question}"]:checked`);
+        if (selected && selected.value === correctAnswer) {
+          score++;
+        }
+      }
+      
+      const percentage = (score / 5) * 100;
+      document.getElementById('quiz-progress').style.width = percentage + '%';
+      document.getElementById('quiz-progress').textContent = percentage + '%';
+      
+      document.getElementById('score-value').textContent = score;
+      
+      let message = '';
+      if (score === 5) {
+        message = '🌟 Perfect! You are a Magnetism Master! 🏆';
+      } else if (score >= 4) {
+        message = '⭐ Great job! You really understand magnetism! 👏';
+      } else if (score >= 3) {
+        message = '👍 Good work! Review the topics you missed. 📚';
+      } else {
+        message = '💪 Keep learning! Review the material and try again. 🔄';
+      }
+      
+      document.getElementById('score-message').textContent = message;
+      document.getElementById('final-score').style.display = 'block';
+      document.getElementById('final-score').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Show first section by default
+    document.addEventListener('DOMContentLoaded', () => {
+      showSection('intro');
+    });
+  </script>
+</body>
+</html>
